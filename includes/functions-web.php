@@ -216,11 +216,11 @@ function ui_stat_columns($strcount, $translated, $fuzzy, $pot_total = null)
 	}
 
 	$untranslated    = $strcount - $translated - $fuzzy;
-	$pc_translated   = 100 * $translated / $pot_total;
-	$pc_fuzzy        = 100 * $fuzzy / $pot_total;
-	$pc_untranslated = 100 * $untranslated / $pot_total;
+	$pc_translated   = floor(100 * $translated / $pot_total);
+	$pc_fuzzy        = floor(100 * $fuzzy / $pot_total);
+	$pc_untranslated = floor(100 * $untranslated / $pot_total);
 
-	$fmt = "%0.2f";
+	$fmt = "%d%%";
 
 	echo '<td class="translated">'   . $translated . '</td>' .
 	     '<td class="percent">'      . sprintf($fmt, $pc_translated) . '</td>' .

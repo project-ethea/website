@@ -73,7 +73,7 @@ function wesmere_emit_footer()
 
 <footer id="footer"><div id="footer-content"><div>
 	Copyright &copy; 2017&ndash;2026 by <a href="https://irydacea.me">Iris Morelle</a> 💜<br/>
-	Based on code Copyright &copy; 2003&ndash;2026 by <a rel="author" href="https://wiki.wesnoth.org/Project">The Battle for Wesnoth Project</a>
+	Based on <a href="https://github.com/wesnoth/website">Wesnoth Translation Statistics</a> Copyright &copy; 2003&ndash;2026 by <a rel="author" href="https://wiki.wesnoth.org/Project">The Battle for Wesnoth Project</a>
 </div></div></footer>
 
 </div> <!-- end inner -->
