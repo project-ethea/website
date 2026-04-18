@@ -33,11 +33,7 @@ function wesmere_emit_header()
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width,initial-scale=1" />
 
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montaga%7COpen+Sans:400,400i,700,700i" type="text/css" />
-	<link rel="icon" type="image/png" href="https://www.wesnoth.org/wesmere/img/favicon-32.png" sizes="32x32" />
-	<link rel="icon" type="image/png" href="https://www.wesnoth.org/wesmere/img/favicon-16.png" sizes="16x16" />
-	<link rel="stylesheet" type="text/css" href="https://www.wesnoth.org/wesmere/css/wesmere-1.1.0.css" />
-	<link rel="stylesheet" type="text/css" href="https://www.wesnoth.org/wesmere/css/gettext-1.1.0.css" />
+	<link rel="stylesheet" type="text/css" href="/css/simple.css" />
 
 	<title>Translation Statistics - The Battle for Wesnoth</title>
 
@@ -46,58 +42,41 @@ function wesmere_emit_header()
 
 <body>
 
-<div id="main">
+<div id="inner">
 
-<div id="nav" role="banner">
+<nav role="banner">
 <div class="centerbox">
 
-	<div id="logo">
-		<a href="https://www.wesnoth.org/" aria-label="Wesnoth logo"></a>
-	</div>
+	<h1 id="navtitle">
+		<a href="/i18n">Project Ethea Translation Stats</a>
+	</h1>
 
 	<ul id="navlinks">
-		<li><a href="https://www.wesnoth.org/">Home</a></li>
-		<li><a href="https://forums.wesnoth.org/viewforum.php?f=62">News</a></li>
-		<li><a href="https://wiki.wesnoth.org/Play">Play</a></li>
-		<li><a href="https://wiki.wesnoth.org/Create">Create</a></li>
-		<li><a href="https://forums.wesnoth.org/">Forums</a></li>
-		<li><a href="https://wiki.wesnoth.org/Project">About</a></li>
+		<li><a href="https://github.com/project-ethea/Ethea-i18n">GitHub</a></li>
+		<li><a href="https://github.com/project-ethea/Ethea-i18n/wiki">Contribute</a></li>
 	</ul>
-
-	<div id="sitesearch" role="search">
-		<form method="get" action="https://wiki.wesnoth.org/">
-			<input id="searchbox" type="search" name="search" placeholder="Search" title="Search the wiki [Alt+Shift+f]" accesskey="f" />
-			<span id="searchbox-controls">
-				<button id="search-go" class="search-button" type="submit" title="Search">
-					<i class="search-icon" aria-hidden="true"></i>
-					<span class="sr-label">Search the wiki</span>
-				</button>
-			</span>
-		</form>
-	</div>
 
 	<div class="reset"></div>
 </div>
-</div>
+</nav>
 
-<div id="content"><?php
+<main><?php
 
 }
 
 function wesmere_emit_footer()
 {
 
-?></div> <!-- end content -->
-
-</div> <!-- end main -->
+?></main> <!-- end main -->
 
 <div id="footer-sep"></div>
 
-<div id="footer"><div id="footer-content"><div>
-	<a href="https://wiki.wesnoth.org/StartingPoints">Site Map</a> &#8226; <a href="https://status.wesnoth.org/">Site Status</a><br />
-	Copyright &copy; 2003&ndash;2020 by <a rel="author" href="https://wiki.wesnoth.org/Project">The Battle for Wesnoth Project</a>.<br />
-	Site design Copyright &copy; 2017&ndash;2020 by Iris Morelle.
-</div></div></div>
+<footer id="footer"><div id="footer-content"><div>
+	Copyright &copy; 2017&ndash;2026 by <a href="https://irydacea.me">Iris Morelle</a> 💜<br/>
+	Based on code Copyright &copy; 2003&ndash;2026 by <a rel="author" href="https://wiki.wesnoth.org/Project">The Battle for Wesnoth Project</a>
+</div></div></footer>
+
+</div> <!-- end inner -->
 
 </body>
 </html><?php

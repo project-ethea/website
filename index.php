@@ -1,7 +1,11 @@
 <?php
 #
-# Translation statistics Web interface
-# Based on code from the Battle for Wesnoth Project <https://www.wesnoth.org/>
+# Project Ethea - Translation statistics Web interface
+# Copyright (C) 2026 by Iris Morelle <iris@irydacea.me>
+#
+# Portions based on code from gettext.wesnoth.org
+# Copyright (C) 2003 - 2026 by the Battle for Wesnoth Project
+# <https://www.wesnoth.org/>
 #
 
 define('IN_WESNOTH_LANGSTATS', true);
