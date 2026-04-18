@@ -221,26 +221,11 @@ wesmere_emit_header();
 
 ?>
 
-<h1><a href="<?php echo clean_url_parameters() ?>">Translation Statistics</a></h1>
+<div id="gettext-display-options">
 
-<div id="gettext-display-options"><?php
+<fieldset id="classification"><legend>Sort by</legend>
 
-if (!$nostats)
-{
-	ui_last_update_timestamp($last_update_timestamp);
-}
-
-?><fieldset id="classification"><legend>Display</legend>
-
-<dl id="version" class="display-options"><dt>Branch:</dt><dd>
-	<ul class="gettext-switch"
-		><li><?php
-		ui_self_link($version == 'master',
-		             'Development/master',
-		             clean_url_parameters([ 'version' => 'master' ]));
-		?></li
-	></ul>
-</dd></dl><?php
+<?php
 
 if ($view !== 'langs')
 {
@@ -318,7 +303,7 @@ else // $view !== 'langs'
 		{
 			$packs = $existing_packs;
 			$group_class = 'mainline';
-			$group_label = 'Mainline textdomains';
+			$group_label = 'Textdomains';
 		}
 		else
 		{
@@ -327,6 +312,10 @@ else // $view !== 'langs'
 
 		echo '<fieldset id="textdomains-' . $group_class . '">' .
 		     '<legend>' . $group_label . '</legend><ul class="gettext-switch">';
+
+		echo '<li>';
+		ui_package_set_link('alloff', 'All');
+		echo '</li>';
 
 		foreach ($packs as $pack)
 		{
@@ -538,6 +527,8 @@ if (!$nostats)
 			</tfoot><?php
 		}
 	?></table><?php
+
+	ui_last_update_timestamp($last_update_timestamp);
 }
 else // $nostats
 {

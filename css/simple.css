@@ -301,14 +301,17 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 body {
+	width: 100%;
+	margin: var(--base-padding) auto;
 	display: flex;
 	flex-flow: column wrap;
 	justify-content: center;
-	align-items: center;
+	align-items: stretch;
+	max-width: 1000px;
 }
 
 #inner {
-	flex: 1 0 auto;
+	flex: 0 0 auto;
 }
 
 #navtitle {
@@ -340,14 +343,13 @@ nav, footer {
 	background:    var(--secondary-bg);
 	padding:       0.80rem 0.66rem;
 	margin:        var(--base-padding) 0;
+	text-align:    center;
 }
 
 nav {
 	font-family: var(--deco-font);
 	font-weight: var(--deco-font-weight);
 	font-size:   1.6rem;
-
-	text-align:  center;
 }
 
 footer {
@@ -372,6 +374,8 @@ button, input, optgroup, select {
 }
 
 fieldset {
+	text-align: center;
+
 	background: var(--alternate-bg);
 	border: none;
 	border-radius: var(--border-radius);
@@ -384,15 +388,16 @@ fieldset {
 
 #lastmod {
 	font-size: 0.90rem;
+	text-align: center;
 }
 
 legend {
-	display: none;
+	/*display: none;*/
 	background: var(--alternate-bg);
 	border-radius: var(--border-radius);
 	/*border: solid 1px var(--secondary-bg);*/
 	padding: 0 1rem;
-	text-align: right;
+	text-align: center;
 	font-size: 0.85em;
 }
 
@@ -573,4 +578,13 @@ td.graph {
 	background:  #c5bcf1;
 	color:       #5d5171;
 	text-shadow: none;
+}
+
+/* We don't need this but I'm too lazy to remove the relevant code
+ *   -- Iris 2026-04-18 */
+#version,
+#package-set,
+.gettext-switch sup,
+#orderby > dt {
+	display: none;
 }

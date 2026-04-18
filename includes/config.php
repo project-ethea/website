@@ -29,13 +29,12 @@ $master_basedir = '/home/iris/src/Ethea-i18n/';
 // external content like man pages and such).
 $core_textdomains = [
 	'wesnoth-Naia',
-];
-
-// Mainline campaign textdmains.
-$mainline_campaign_textdomains = [
 	'wesnoth-Invasion_from_the_Unknown',
 	'wesnoth-After_the_Storm',
 ];
+
+// Mainline campaign textdmains.
+$mainline_campaign_textdomains = [];
 
 // Additional mainline textdomains
 $mainline_textdomains = array_merge($core_textdomains, $mainline_campaign_textdomains);
