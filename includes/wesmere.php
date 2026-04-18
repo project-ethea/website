@@ -33,7 +33,7 @@ function wesmere_emit_header()
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width,initial-scale=1" />
 
-	<link rel="stylesheet" type="text/css" href="/css/simple.css" />
+	<link rel="stylesheet" type="text/css" href="css/simple.css" />
 
 	<title>Translation Statistics - The Battle for Wesnoth</title>
 
