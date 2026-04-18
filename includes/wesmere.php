@@ -35,9 +35,7 @@ function wesmere_emit_header()
 
 	<link rel="stylesheet" type="text/css" href="css/simple.css" />
 
-	<title>Translation Statistics - The Battle for Wesnoth</title>
-
-	<script src="https://www.wesnoth.org/wesmere/js/modernizr.js"></script>
+	<title>Project Ethea Translation Stats</title>
 </head>
 
 <body>
