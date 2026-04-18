@@ -19,26 +19,11 @@ $msgfmt = '/usr/bin/msgfmt';
 // Name of the current stable branch (dir name of the Git clone).
 $branch = '1.18';
 
-// Whether to actually process WesCamp content.
-$use_wescamp = false;
-
-// Name of the current stable branch for WesCamp.
-$wescamp_version_dev = '1.18';
-
-// Name of the current development branch for WesCamp.
-$wescamp_version_branch = '1.18';
-
 // Prefix containing a checkout of Wesnoth's development branch.
 $master_basedir = '/usr/src/wesnoth/master/';
 
 // Prefix containing a checkout of Wesnoth's stable branch.
 $branch_basedir = '/usr/src/wesnoth/' . $branch . '/';
-
-// Prefix containing checkouts of WesCamp development branch repositories.
-$addons_dev_basedir = '/home/wesnoth/wescamp-i18n/branch-' . $wescamp_version_dev . '/';
-
-// Prefix containing checkouts of WesCamp stable branch repositories.
-$addons_branch_basedir = '/home/wesnoth/wescamp-i18n/branch-' . $wescamp_version_branch . '/';
 
 // Mainline core textdomains (excludes campaigns, unit tests, and ancillary
 // external content like man pages and such).
@@ -95,36 +80,3 @@ $ignore_langs = [
 /****************************************************************************
  *                         Configuration ends here                          *
  ****************************************************************************/
-
-//
-// Get unofficial packages
-//
-
-function enumerate_addon_packages($base_dir)
-{
-	$packs_ary = [];
-
-	if ($dir = opendir($base_dir))
-	{
-		// PHP manual says readdir returns false on failure and that
-		// false-evaluating non-booleans may be returned on successful execution.
-		// Testing shows that readdir may return NULL on failure, causing infinite loops.
-		// For our purposes, an empty string is equivalent to a failure anyway.
-
-		while (($file = readdir($dir)) != false)
-		{
-			if ($file[0] != '.')
-			{
-				$packs_ary[] = $file;
-			}
-		}
-
-		closedir($dir);
-		sort($packs_ary);
-	}
-
-	return $packs_ary;
-}
-
-$addon_packages_dev = $use_wescamp ? enumerate_addon_packages($addons_dev_basedir) : [];
-$addon_packages_branch = $use_wescamp ? enumerate_addon_packages($addons_branch_basedir) : [];

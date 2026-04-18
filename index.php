@@ -15,8 +15,6 @@ include('includes/wesmere.php');
 $existing_packs         = $mainline_textdomains;
 $existing_campaignpacks = $mainline_campaign_textdomains;
 $existing_corepacks     = $core_textdomains;
-$existing_extra_packs_t = $addon_packages_dev;
-$existing_extra_packs_b = $addon_packages_branch;
 
 $stats = [];
 
@@ -91,8 +89,7 @@ switch ($view)
 	case '':
 		$nostats = false;
 
-		// 'all' is the combination of the stats from 'alloff' and 'allun' together.
-		$enum_packages = $package === 'all' ? [ 'alloff', 'allun' ] : [ $package ];
+		$enum_packages = [ $package ];
 
 		foreach ($enum_packages as $p)
 		{
@@ -118,20 +115,6 @@ switch ($view)
 					{
 						$statsfile = ($version == 'branch') ? 'branchstats' : 'masterstats';
 						add_textdomain_stats('stats/' . $pack . '/' . $statsfile, $stats);
-					}
-					break;
-
-				case 'allun':
-					if (!$use_wescamp)
-					{
-						break;
-					}
-
-					$packs = ($version == 'master') ? $existing_extra_packs_t : $existing_extra_packs_b;
-					foreach ($packs as $pack)
-					{
-						$pack = getdomain($pack);
-						add_textdomain_stats('stats/' . $pack . '/' . $version . 'stats', $stats);
 					}
 					break;
 
@@ -192,11 +175,6 @@ switch ($view)
 
 			foreach ($packs as $pack)
 			{
-				if (!$official)
-				{
-					$pack = getdomain($pack);
-				}
-
 				$statsfile = 'stats/' . $pack . '/' . $version . 'stats';
 
 				if (!file_exists($statsfile))
@@ -295,13 +273,8 @@ function ui_package_set_link($package_set, $label)
 	<ul class="gettext-switch"
 		><li><?php ui_package_set_link('alloff',               'All mainline')   ?></li
 		><li><?php ui_package_set_link('allcore',              'Mainline core<sup>*</sup>') ?></li
-		><li><?php ui_package_set_link('allmainlinecampaigns', 'Mainline campaigns<sup>†</sup>') ?></li<?php
-		if ($use_wescamp)
-		{
-			?>><li><?php ui_package_set_link('allun',   'All add-ons') ?></li
-			><li><?php   ui_package_set_link('all',     'All')         ?></li<?php
-		}
-		?>><li><?php ui_self_link($view === 'langs',
+		><li><?php ui_package_set_link('allmainlinecampaigns', 'Mainline campaigns<sup>†</sup>') ?></li
+		><li><?php ui_self_link($view === 'langs',
 		                        'All by language',
 		                        "?view=langs&version=$version") ?></li
 	></ul>
@@ -348,12 +321,6 @@ else // $view !== 'langs'
 			$group_class = 'mainline';
 			$group_label = 'Mainline textdomains';
 		}
-		else if ($use_wescamp)
-		{
-			$packs = ($version == 'master') ? $existing_extra_packs_t : $existing_extra_packs_b;
-			$group_class = 'umc';
-			$group_label = 'Add-on textdomains';
-		}
 		else
 		{
 			continue;
@@ -365,10 +332,6 @@ else // $view !== 'langs'
 		foreach ($packs as $pack)
 		{
 			$packdisplay = $pack;
-			if (!$official)
-			{
-				$pack = getdomain($pack);
-			}
 
 			echo '<li>';
 
@@ -438,7 +401,7 @@ if (!$nostats)
 			 */
 			function package_is_not_singular($package)
 			{
-				return in_array($package, [ 'alloff', 'allun', 'all', 'allcore', 'allmainlinecampaigns' ], true);
+				return in_array($package, [ 'alloff', 'allcore', 'allmainlinecampaigns' ], true);
 			}
 
 			foreach ($stats as $lang => $stat)
@@ -465,18 +428,8 @@ if (!$nostats)
 				}
 				else
 				{
-					if ($current_textdomain_is_official)
-					{
-						$repo = ($version == 'master') ? 'master' : $branch;
-						ui_mainline_catalog_link($repo, $package, $lang, $langs[$lang], true);
-					}
-					else
-					{
-						$packname = getpackage($package);
-						$repo = ($version == 'master') ? $wescamp_version_dev : $wescamp_version_branch;
-						$reponame = "$packname-$repo";
-						ui_addon_catalog_link($reponame, $package, $lang, $langs[$lang], true);
-					}
+					$repo = ($version == 'master') ? 'master' : $branch;
+					ui_mainline_catalog_link($repo, $package, $lang, $langs[$lang], true);
 				}
 				?></td><?php
 
@@ -511,18 +464,8 @@ if (!$nostats)
 					}
 					else
 					{
-						if ($current_textdomain_is_official)
-						{
-							$repo = ($version == 'master') ? 'master' : $branch;
-							ui_mainline_catalog_link($repo, $package);
-						}
-						else
-						{
-							$packname = getpackage($package);
-							$repo = ($version == 'master') ? $wescamp_version_dev : $wescamp_version_branch;
-							$reponame = "$packname-$repo";
-							ui_addon_catalog_link($reponame, $package);
-						}
+						$repo = ($version == 'master') ? 'master' : $branch;
+						ui_mainline_catalog_link($repo, $package);
 					}
 					?></th>
 					<td class="strcount"><?php echo $main_total ?></td>
@@ -551,29 +494,19 @@ if (!$nostats)
 
 				?><tr>
 					<td class="textdomain-name"><?php
-						if ($official)
-						{
-							$repo = ($version == 'master') ? 'master' : $branch;
-							$label = $textdomain;
+						$repo = ($version == 'master') ? 'master' : $branch;
+						$label = $textdomain;
 
-							if (is_core_textdomain($textdomain))
-							{
-								$label .= '<sup>*</sup>';
-							}
-							elseif (is_mainline_campaign_textdomain($pack))
-							{
-								$label .= '<sup>†</sup>';
-							}
-
-							ui_mainline_catalog_link($repo, $textdomain, $lang, $label);
-						}
-						else
+						if (is_core_textdomain($textdomain))
 						{
-							$packname = getpackage($textdomain);
-							$repo = ($version == 'master') ? $wescamp_version_dev : $wescamp_version_branch;
-							$reponame = "$packname-$repo";
-							ui_addon_catalog_link($reponame, $package, $lang, $textdomain);
+							$label .= '<sup>*</sup>';
 						}
+						elseif (is_mainline_campaign_textdomain($pack))
+						{
+							$label .= '<sup>†</sup>';
+						}
+
+						ui_mainline_catalog_link($repo, $textdomain, $lang, $label);
 					?></td><?php
 
 					if ($stat['error'] || $stat['total'] == 0 || $stat['pot_total'] == 0)

@@ -171,20 +171,6 @@ function ui_mainline_catalog_link($branch, $textdomain, $lang = null, $lang_labe
 	}
 }
 
-function ui_addon_catalog_link($repo, $textdomain, $lang = null, $lang_label = null, $show_lang_code = false)
-{
-	$path = '/' . $repo . '/master/po/' .
-	        ui_catalog_link_internal($textdomain, $lang, $lang_label, $show_lang_code);
-
-	echo '<a class="textdomain-file" href="' . htmlspecialchars('https://raw.github.com/wescamp' . $path) .
-	     '">' . $lang_label . '</a>';
-
-	if ($show_lang_code)
-	{
-		echo ' (<code>' . $lang . '</code>)';
-	}
-}
-
 /**
  * Prints the statistics headers common to textdomain and team views.
  */

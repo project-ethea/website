@@ -125,22 +125,6 @@ function getstats($file)
 }
 
 /**
- * Retrieves the add-on textdomain name from a WesCamp package name.
- */
-function getdomain($string)
-{
-	return 'wesnoth-' . str_replace('-po', '', $string);
-}
-
-/**
- * Retrieves the WesCamp package name from an add-on textdomain name.
- */
-function getpackage($string)
-{
-	return str_replace('wesnoth-', '', $string);
-}
-
-/**
  * Retrieves a GET variable cleaned up to avoid XSS exploits.
  */
 function parameter_get($name)

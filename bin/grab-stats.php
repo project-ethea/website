@@ -36,35 +36,21 @@ else
  * based on the current working directory.
  *
  * @param $branch_id (string)  Either 'master' or 'branch'.
- * @param $official  (boolean) Whether we're grabbing mainline or add-on
- *                             (WesCamp) stats.
- * @param $packages  (array)   List of package/textdomain names to scan. If
- *                             $official is true, these are textdomain names,
- *                             otherwise a list of add-on names is expected.
+ * @param $packages  (array)   List of package/textdomain names to scan.
  */
-function grab_stats($branch_id, $official, $packages) // master or branch, official (1) or extras (0), package array
+function grab_stats($branch_id, $packages)
 {
 	// These are defined in config.php.
 	global $master_basedir, $branch_basedir;
-	global $addons_dev_basedir, $addons_branch_basedir;
 	global $ignore_langs;
 
 	foreach ($packages as $package)
 	{
 		$stats = [];
 
-		if ($official)
-		{
-			$basedir = ($branch_id == 'master') ? $master_basedir : $branch_basedir;
-			$po_dir = $basedir . '/po/' . $package . '/';
-			$domain = $package;
-		}
-		else // WesCamp
-		{
-			$basedir = ($branch_id == 'master') ? $addons_dev_basedir : $addons_branch_basedir;
-			$po_dir = $basedir . '/' . $package . '/po/';
-			$domain = getdomain($package);
-		}
+		$basedir = ($branch_id == 'master') ? $master_basedir : $branch_basedir;
+		$po_dir = $basedir . '/po/' . $package . '/';
+		$domain = $package;
 
 		// It can happen that the translation is broken in WesCamp, mainly
 		// when there is no po/ folder with the file TEXTDOMAIN.pot.
@@ -91,7 +77,7 @@ function grab_stats($branch_id, $official, $packages) // master or branch, offic
 					$stats[$lang] = getstats($pofile);
 				}
 			}
-		
+
 			$file = fopen('stats/' . $domain . '/' . $branch_id . 'stats', 'wb');
 			fwrite($file, serialize($stats));
 			fclose($file);
@@ -101,8 +87,6 @@ function grab_stats($branch_id, $official, $packages) // master or branch, offic
 
 echo "Getting stats for master\n";
 grab_stats('master', true,  $mainline_textdomains);
-grab_stats('master', false, $addon_packages_dev);
 
 echo "Getting stats for branch ($branch)\n";
 grab_stats('branch', true,  $mainline_textdomains);
-grab_stats('branch', false, $addon_packages_branch);
