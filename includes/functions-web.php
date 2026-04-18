@@ -159,7 +159,8 @@ function ui_mainline_catalog_link($branch, $textdomain, $lang = null, $lang_labe
 {
 	global $mainline_file_url_prefix;
 
-	$path = '/' . $branch . '/po/' . $textdomain . '/' .
+	$textdomain_short = preg_replace('/^wesnoth-/', '', $textdomain);
+	$path = '/' . $branch . '/' . $textdomain_short . '/' .
 	        ui_catalog_link_internal($textdomain, $lang, $lang_label, $show_lang_code);
 
 	echo '<a class="textdomain-file" href="' . htmlspecialchars($mainline_file_url_prefix . $path) .

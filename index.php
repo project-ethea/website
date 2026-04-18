@@ -41,7 +41,7 @@ if (!empty($view) && $view !== 'langs')
 // Set the default starting point when calling gettext.wesnoth.org:
 //   'branch': show stats from the current stable branch
 //   'master': show stats from master
-$version = isset($_GET['version']) ? parameter_get('version') : 'branch';
+$version = isset($_GET['version']) ? parameter_get('version') : 'master';
 
 // Language (only used in 'langs' view mode).
 $lang = isset($_GET['lang']) ? parameter_get('lang') : '';
@@ -230,11 +230,6 @@ if (!$nostats)
 
 <dl id="version" class="display-options"><dt>Branch:</dt><dd>
 	<ul class="gettext-switch"
-		><li><?php
-		ui_self_link($version == 'branch',
-		             'Stable/' . $branch,
-		             clean_url_parameters([ 'version' => 'branch' ]));
-		?></li
 		><li><?php
 		ui_self_link($version == 'master',
 		             'Development/master',
@@ -428,7 +423,8 @@ if (!$nostats)
 				}
 				else
 				{
-					$repo = ($version == 'master') ? 'master' : $branch;
+					//$repo = ($version == 'master') ? 'master' : $branch;
+					$repo = 'master';
 					ui_mainline_catalog_link($repo, $package, $lang, $langs[$lang], true);
 				}
 				?></td><?php
@@ -464,7 +460,8 @@ if (!$nostats)
 					}
 					else
 					{
-						$repo = ($version == 'master') ? 'master' : $branch;
+						//$repo = ($version == 'master') ? 'master' : $branch;
+						$repo = 'master';
 						ui_mainline_catalog_link($repo, $package);
 					}
 					?></th>
@@ -494,7 +491,8 @@ if (!$nostats)
 
 				?><tr>
 					<td class="textdomain-name"><?php
-						$repo = ($version == 'master') ? 'master' : $branch;
+						//$repo = ($version == 'master') ? 'master' : $branch;
+						$repo = 'master';
 						$label = $textdomain;
 
 						if (is_core_textdomain($textdomain))

@@ -81,6 +81,8 @@ function getstats($file)
 {
 	global $msgfmt;
 
+	echo "getstats(): $file\n";
+
 	$translated = 0;
 	$untranslated = 0;
 	$fuzzy = 0;

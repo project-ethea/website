@@ -1,21 +1,14 @@
 #!/bin/sh
-MAINLINE_BASE=/usr/src/wesnoth
-WESCAMP_BASE=$HOME/wescamp-i18n
+MAINLINE_BASE=$HOME/src/Ethea-i18n
 
-WEBSITE_PATH=$HOME/git/website
-
-LOG_FILE=$HOME/g.w.o-updates.log
+LOG_FILE=$HOME/ethea-i18n.log
 
 echo "update started at `date`" >> $LOG_FILE
-
-#update our codebase
-cd $WEBSITE_PATH/gettext.wesnoth.org
-git pull -q
 
 # update the stats
 echo "starting grab-stats at `date`" >> $LOG_FILE
 
-nice --adjustment=5 php bin/grab-stats.php
+nice --adjustment=5 php $HOME/bin/grab-stats.php
 echo "grab-stats exited with exit code $? at `date`" >> $LOG_FILE
 
 echo "update completed at `date`" >> $LOG_FILE

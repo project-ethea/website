@@ -48,17 +48,15 @@ function grab_stats($branch_id, $packages)
 	{
 		$stats = [];
 
+		$package_basename = preg_replace('/^wesnoth-/', '', $package);
 		$basedir = ($branch_id == 'master') ? $master_basedir : $branch_basedir;
-		$po_dir = $basedir . '/po/' . $package . '/';
+		$po_dir = $basedir . '/' . $package_basename . '/';
 		$domain = $package;
 
 		// It can happen that the translation is broken in WesCamp, mainly
 		// when there is no po/ folder with the file TEXTDOMAIN.pot.
 		if (file_exists($po_dir . '/' . $domain . '.pot'))
 		{
-			$linguas_text = file_get_contents($po_dir . '/LINGUAS');
-			$langs = explode(' ', substr($linguas_text, 0, strlen($linguas_text) - 1));
-
 			echo "Getting stats for textdomain $domain\n";
 
 			$stats['_pot'] = getstats($po_dir . '/' . $domain . '.pot');
@@ -68,12 +66,14 @@ function grab_stats($branch_id, $packages)
 				system('mkdir stats/' . $domain);
 			}
 
-			foreach ($langs as $lang)
+			$po_files = glob($po_dir . '/*.po');
+
+			foreach ($po_files as $pofile)
 			{
+				$lang = preg_replace('/^(.*\/)?([^.\/]+)\.po$/', '\2', $pofile);
 				//echo "Getting stats for language $lang\n";
 				if (!in_array($lang, $ignore_langs))
 				{
-					$pofile = $po_dir . '/' . $lang . '.po';
 					$stats[$lang] = getstats($pofile);
 				}
 			}
@@ -86,7 +86,7 @@ function grab_stats($branch_id, $packages)
 }
 
 echo "Getting stats for master\n";
-grab_stats('master', true,  $mainline_textdomains);
+grab_stats('master',  $mainline_textdomains);
 
-echo "Getting stats for branch ($branch)\n";
-grab_stats('branch', true,  $mainline_textdomains);
+//echo "Getting stats for branch ($branch)\n";
+//grab_stats('branch',  $mainline_textdomains);
